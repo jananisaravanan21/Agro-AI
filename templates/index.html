@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AgroAI Smart Agriculture</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🌱 AgroAI</h1>
+
+    <h3>Smart Crop Recommendation System</h3>
+
+    <form action="/predict" method="POST">
+
+        <input type="text" name="N"
+        placeholder="Nitrogen" required>
+
+        <input type="text" name="P"
+        placeholder="Phosphorus" required>
+
+        <input type="text" name="K"
+        placeholder="Potassium" required>
+
+        <input type="text" name="temperature"
+        placeholder="Temperature" required>
+
+        <input type="text" name="humidity"
+        placeholder="Humidity" required>
+
+        <input type="text" name="ph"
+        placeholder="pH Value" required>
+
+        <input type="text" name="rainfall"
+        placeholder="Rainfall" required>
+
+        <button type="submit">
+            Predict Crop
+        </button>
+
+    </form>
+
+    <div class="results">
+
+    <div class="card">
+        <h2>🌾 Crop</h2>
+        <p>{{ prediction_text }}</p>
+    </div>
+
+    <div class="card">
+        <h2>💰 Success Score</h2>
+        <p>{{ profit_text }}</p>
+    </div>
+
+    <div class="card">
+        <h2>💧 Water Need</h2>
+        <p>{{ water_text }}</p>
+    </div>
+
+    <div class="card">
+        <h2>⚠ Climate Risk</h2>
+        <p>{{ risk_text }}</p>
+    </div>
+
+    <div class="card">
+        <h2>🌿 Fertilizer</h2>
+        <p>{{ fertilizer_text }}</p>
+    </div>
+
+</div>
+</body>
+</html>
